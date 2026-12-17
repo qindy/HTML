@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>隐私政策 · {{appName}}</title>
+<meta name="description" content="{{appName}}的隐私政策：完全离线，不收集、不上传任何个人信息。">
+<style>
+:root{
+  --ink:#2c3e50;
+  --muted:#55677a;
+  --faint:#7d8c99;
+  --bg:#fff9ef;
+  --card:#ffffff;
+  --line:#f0e4d2;
+  --accent:#ff8a3d;
+  --accent-soft:#ffeee0;
+  --green:#2fae6c;
+  --green-soft:#e7f8ef;
+  --warn:#c98a12;
+  --warn-soft:#fff5df;
+  --warn-line:#f0d9a8;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#ede8e2;
+    --muted:#b3aa9f;
+    --faint:#8d8579;
+    --bg:#17140f;
+    --card:#211d17;
+    --line:#332c24;
+    --accent:#ffa76b;
+    --accent-soft:#33251a;
+    --green:#5fce9a;
+    --green-soft:#1b2f25;
+    --warn:#e0b062;
+    --warn-soft:#2a2317;
+    --warn-line:#4a3d24;
+  }
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  padding:0 0 56px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px;}
+
+header.top{
+  position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+}
+header.top .wrap{display:flex;align-items:center;gap:10px;}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;}
+.mark{font-size:20px;line-height:1;flex:none;}
+h1{font-size:17px;font-weight:700;margin:0;letter-spacing:-0.01em;}
+
+/* App 内的导航栏已经写着「隐私政策」，这页就不再重复一遍标题 */
+html.inapp header.top{display:none;}
+
+main{padding-top:24px;}
+
+.lede{
+  font-size:17px;line-height:1.6;
+  margin:0 0 14px;
+}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 26px;}
+.chip{
+  font-size:12.5px;font-weight:600;color:var(--muted);
+  background:var(--accent-soft);
+  border-radius:999px;
+  padding:4px 11px;
+}
+
+section.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:19px 20px;
+  margin:0 0 12px;
+}
+section.card h2{
+  font-size:15.5px;font-weight:700;
+  margin:0 0 9px;
+  letter-spacing:-0.01em;
+}
+section.card p{margin:0 0 10px;}
+section.card p:last-child{margin-bottom:0;}
+section.card.hero{border-color:color-mix(in srgb, var(--accent) 40%, var(--line));}
+
+ul.never{
+  list-style:none;margin:12px 0 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;
+}
+@media (max-width:520px){ul.never{grid-template-columns:1fr;}}
+ul.never li{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;}
+ul.never .mark{
+  flex:none;width:18px;height:18px;margin-top:3px;
+  border-radius:50%;
+  background:var(--green-soft);color:var(--green);
+  font-size:11px;font-weight:800;line-height:18px;text-align:center;
+}
+
+dl.facts{margin:12px 0 0;}
+dl.facts dt{font-size:13.5px;font-weight:700;margin-top:12px;}
+dl.facts dt:first-child{margin-top:0;}
+dl.facts dd{margin:3px 0 0;font-size:14.5px;color:var(--muted);}
+
+section.disclaimer{
+  border-color:var(--warn-line);
+  background:var(--warn-soft);
+}
+section.disclaimer h2{color:var(--warn);}
+section.disclaimer ol{margin:10px 0 0;padding-left:20px;}
+section.disclaimer li{font-size:14.5px;margin-bottom:9px;}
+section.disclaimer li:last-child{margin-bottom:0;}
+
+a{color:var(--accent);text-decoration:none;word-break:break-word;}
+a:hover{text-decoration:underline;}
+
+footer.end{
+  margin-top:28px;padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);
+  display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+}
+footer.end .dot{opacity:.45;}
+
+@media print{
+  header.top{position:static;background:none;border:0;}
+  body{background:#fff;color:#000;}
+  section.card{break-inside:avoid;border:1px solid #ddd;background:#fff;}
+  section.disclaimer{background:#fff;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">🛡️</span>
+      <h1>隐私政策</h1>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="lede">
+    {{appName}}是一款完全离线的本地练习 App。它没有账号、没有服务器、代码里没有任何网络请求——
+    孩子的学习数据只存在这台设备上，不会离开它。
+  </p>
+
+  <div class="meta">
+    <span class="chip">生效日期 <span data-date="effectiveDate"></span></span>
+    <span class="chip">更新日期 <span data-date="updatedDate"></span></span>
+    <span class="chip">版本 {{policyVersion}}</span>
+  </div>
+
+  <section class="card hero">
+    <h2>一句话总览</h2>
+    <p>我们不是「不卖你的数据」，而是<strong>根本拿不到</strong>：这个 App 没有联网能力，也没有收集数据的入口。</p>
+    <p>孩子的年级、练习记录、错题、成绩，全部写在本机；卸载 App 就等于全部删除，我们这边不会留下任何副本。</p>
+  </section>
+
+  <section class="card">
+    <h2>数据存在哪里</h2>
+    <p>以下内容保存于这台设备内部（App 的私有存储空间，其他 App 读不到）：</p>
+    <dl class="facts">
+      <dt>孩子档案</dt>
+      <dd>昵称、年级、头像标识。用来区分多个孩子的练习记录。</dd>
+      <dt>练习记录与成绩</dt>
+      <dd>每份练习的科目、题量、用时、正确率、逐题作答结果。</dd>
+      <dt>错题本</dt>
+      <dd>答错的题目、你的订正状态。</dd>
+      <dt>App 设置</dt>
+      <dd>音效开关、自动保存错题、周一提醒、屏幕使用时间状态等。</dd>
+      <dt>家长密码与找回口令</dt>
+      <dd>只保存加盐摘要，不保存原文，具体见下一节。</dd>
+    </dl>
+    <p>这些数据不会被打包上传，不会用于画像或推荐，也不会与任何第三方共享。</p>
+  </section>
+
+  <section class="card">
+    <h2>家长密码与找回口令怎么存</h2>
+    <p>4 位家长密码和找回口令都不存明文。存储的是「16 字节随机盐 + SHA-256 迭代 2 万次」之后的摘要，只能用来核对，无法反推出原文。</p>
+    <p>连续输错 5 次会进入冷却（逐级加长，最长 5 分钟），这是为了防止孩子反复试出密码，而不是为了记录你输错过几次——失败次数也只存在本机。</p>
+    <p>如果密码和口令都忘了，App 没有「后台重置」这条路，只能卸载App重新安装</p>
+  </section>
+
+  <section class="card">
+    <h2>屏幕使用时间权限</h2>
+    <p>{{appName}}用 Apple 官方的「屏幕使用时间」能力（FamilyControls / ManagedSettings / DeviceActivity）在建任务时锁定设备，做完任务后解锁。</p>
+    <p>这个能力由 iOS 系统提供并执行。App 只能知道「有没有授权」和「限制有没有生效」，<strong>拿不到</strong>孩子玩了哪些 App、玩了多久、看了什么内容——这些明细始终留在系统进程里，App 读不到也存不下。</p>
+    <p>你可以随时在系统「设置 → 屏幕使用时间」里撤销授权；撤销后锁定功能立即失效，但不会影响已经保存的练习记录。</p>
+  </section>
+
+  <section class="card">
+    <h2>面容 ID / 触控 ID</h2>
+    <p>开启「用面容 ID 代替密码」后，验证由 iOS 的 LocalAuthentication 完成。App 只会收到「验证通过」或「没通过」这一个结果，接触不到人脸或指纹数据，这些数据始终加密保存在设备的安全隔区里。</p>
+    <p>这个开关默认关闭，只有家长主动打开并向系统申请后才会生效。</p>
+  </section>
+
+  <section class="card">
+    <h2>通知</h2>
+    <p>App 只发送一种通知：每周一 18:00 提醒查看上周小结。它是本地通知，不经过任何推送服务器，通知内容里不含孩子的姓名和具体成绩。</p>
+    <p>这个开关默认关闭。你可以在 App 设置里关闭，也可以在系统「设置 → 通知」里关掉。</p>
+  </section>
+
+  <section class="card">
+    <h2>我们不做的事</h2>
+    <p>下面这些不是「暂时没做」，而是这个 App 的设计前提：</p>
+    <ul class="never">
+      <li><span class="mark">✕</span><span>不收集姓名、手机号、身份证等个人信息</span></li>
+      <li><span class="mark">✕</span><span>不上传任何数据，App 内没有网络请求</span></li>
+      <li><span class="mark">✕</span><span>不接入广告 SDK</span></li>
+      <li><span class="mark">✕</span><span>不接入第三方统计、埋点、崩溃上报</span></li>
+      <li><span class="mark">✕</span><span>不做用户账号，不做登录注册</span></li>
+      <li><span class="mark">✕</span><span>不做社交、聊天、排行榜、分享到外部</span></li>
+      <li><span class="mark">✕</span><span>不读取相册、通讯录、位置、麦克风</span></li>
+      <li><span class="mark">✕</span><span>不做跨 App 追踪，不申请广告标识符（IDFA）</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>儿童隐私</h2>
+    <p>{{appName}}面向 {{minAge}}–{{maxAge}} 岁的中小学生，由家长安装、由家长设置家长密码，孩子在家长设定的范围内使用。</p>
+    <p>App 内没有注册、没有聊天、没有支付、没有可自由跳转的外链，孩子看到的所有题目都来自随安装包一起下发的本地题库。因此 App 不涉及收集儿童的个人信息。</p>
+    <p>孩子档案里的昵称只用于区分多个孩子，建议用「哥哥」「小雨」这类称呼，不必填真实姓名。</p>
+  </section>
+
+  <section class="card">
+    <h2>删除数据</h2>
+    <p>两种方式，都由你自己操作，不需要向我们申请：</p>
+    <dl class="facts">
+      <dt>删除某个孩子的数据</dt>
+      <dd>数据中心 → 点「添加/管理孩子」→ 左滑档案删除。该孩子的练习记录、错题本会一并删除，且无法恢复。</dd>
+      <dt>删除全部数据</dt>
+      <dd>数据中心 → 清理数据；或者直接从设备上卸载 App。卸载后本机不留任何残留记录。</dd>
+    </dl>
+    <p>因为我们没有服务器，不存在「云端备份需要另行删除」的情况。</p>
+  </section>
+
+  <section class="card">
+    <h2>第三方与系统服务</h2>
+    <p>App 内没有集成任何第三方 SDK。会被动涉及到的只有 Apple 提供的系统能力：</p>
+    <dl class="facts">
+      <dt>屏幕使用时间、面容 ID、通知</dt>
+      <dd>见上文各节，数据在系统内处理。</dd>
+      <dt>iCloud 备份</dt>
+      <dd>如果你开启了整机 iCloud 备份，App 的本地数据会随整机备份一起进入你的 iCloud 账户。这部分由 Apple 的隐私政策约束，我们无法访问、也无法读取。</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>政策更新</h2>
+    <p>这份政策会随 App 功能变化而更新，更新后本页顶部的「更新日期」会同步变更。</p>
+    <p>如果改动涉及你权利的实质变化（例如将来引入任何形式的数据上传），我们会在新版本首次启动时用显著方式提示，而不是只改这一页。</p>
+    <p>本页内容与 App 内显示的内容完全一致，随安装包离线保存。</p>
+  </section>
+
+  <section class="card disclaimer">
+    <h2>免责声明</h2>
+    <ol>
+      <li><strong>内容仅供参考。</strong>题库与解析由资深老师整理，虽经校对仍可能存在错漏。发现错误欢迎通过下方邮箱指出。</li>
+      <li><strong>不构成任何效果承诺。</strong>App用于培养孩子的自学习惯，不代表学业水平，也不构成对考试成绩、升学结果或教学效果的明示或暗示保证。</li>
+      <li><strong>屏幕使用时间锁定可能失效。</strong>该功能依赖 iOS 系统能力，在系统权限被撤销、系统版本变更、设备被越狱或修改、系统本身出现异常等情况下可能失效。本 App 是学习辅助工具，不构成家长控制、未成年人监护或设备管控的保证，家长仍需自行履行监护责任。</li>
+      <li><strong>数据仅存本机，请自行留存。</strong>卸载 App、更换设备、清理数据、系统故障或设备丢失，都可能造成记录不可恢复的丢失。</li>
+      <li><strong>责任范围。</strong>在适用法律允许的最大范围内，开发者不对因使用或无法使用本 App 而产生的间接损失、数据丢失或预期利益损失承担责任。</li>
+      <li><strong>不替代家长与学校。</strong>本 App 是课后练习工具，不替代家长监督、教师指导与学校教育。</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>联系我们</h2>
+    <p>对这份政策有疑问、想了解数据情况、发现题目错误，或者需要反馈问题，都可以发邮件到：</p>
+    <p><a href="mailto:{{contactEmail}}">{{contactEmail}}</a></p>
+    <p>一般会在 {{responseDays}} 个工作日内回复。写信时如果附上 App 版本号和设备型号，能省掉一来一回。</p>
+    <p>{{appName}}由{{developerName}}独立开发和维护，没有公司主体，也没有客服团队——邮箱就是唯一的联系入口。
+       使用上的问题（锁没生效、数据迁移、题目错误）可以先看<a href="{{supportFile}}">技术支持</a>里的常见问题。</p>
+  </section>
+
+  <footer class="end" id="footer"></footer>
+</main>
+
+<script src="config.js"></script>
+<script src="legal.js"></script>
+</body>
+</html>

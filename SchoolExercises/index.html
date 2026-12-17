@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>{{appName}} · 隐私政策与技术支持</title>
+<style>
+:root{
+  --ink:#2c3e50;--muted:#55677a;--faint:#7d8c99;
+  --bg:#fff9ef;--card:#ffffff;--line:#f0e4d2;
+  --accent:#ff8a3d;--accent-soft:#ffeee0;
+  --green:#2fae6c;--green-soft:#e7f8ef;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#ede8e2;--muted:#b3aa9f;--faint:#8d8579;
+    --bg:#17140f;--card:#211d17;--line:#332c24;
+    --accent:#ffa76b;--accent-soft:#33251a;
+    --green:#5fce9a;--green-soft:#1b2f25;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;min-height:100vh;
+  background:var(--bg);color:var(--ink);
+  font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 20px;
+}
+.card{
+  width:100%;max-width:440px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:30px 26px;
+}
+.mark{font-size:38px;line-height:1;}
+h1{font-size:21px;margin:12px 0 6px;letter-spacing:-0.01em;}
+p.sub{margin:0 0 22px;color:var(--muted);font-size:14.5px;line-height:1.65;}
+a.entry{
+  display:flex;align-items:center;gap:12px;
+  padding:15px 16px;margin-bottom:10px;
+  border:1px solid var(--line);border-radius:16px;
+  text-decoration:none;color:var(--ink);
+  transition:border-color .15s ease;
+}
+a.entry:hover{border-color:var(--accent);text-decoration:none;}
+a.entry .ico{font-size:20px;flex:none;}
+a.entry .txt{flex:1;min-width:0;}
+a.entry .t{font-weight:700;font-size:15px;}
+a.entry .d{font-size:12.5px;color:var(--faint);margin-top:1px;}
+a.entry .arrow{color:var(--faint);font-size:14px;flex:none;}
+footer{
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);
+  display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+}
+footer .dot{opacity:.45;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="mark" aria-hidden="true">🎒</div>
+  <h1>闯关小勇士</h1>
+  <p class="sub">小学到初中的离线练习 App。下面两份文件既是 App 内的说明页，也是它们的在线版本。</p>
+
+  <a class="entry" href="privacy.html">
+    <span class="ico" aria-hidden="true">🛡️</span>
+    <span class="txt">
+      <span class="t">隐私政策</span>
+      <span class="d">App 收集了什么、数据存在哪、免责声明</span>
+    </span>
+    <span class="arrow" aria-hidden="true">›</span>
+  </a>
+
+  <a class="entry" href="support.html">
+    <span class="ico" aria-hidden="true">🛠️</span>
+    <span class="txt">
+      <span class="t">技术支持</span>
+      <span class="d">常见问题、联系方式、反馈须知</span>
+    </span>
+    <span class="arrow" aria-hidden="true">›</span>
+  </a>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+// 落地页只用到页脚，不引入 legal.js 的整页逻辑
+(function () {
+  "use strict";
+  var INFO = window.LEGAL || {};
+  var name = INFO.appName || "闯关小勇士";
+  var foot = document.getElementById("footer");
+  foot.appendChild(document.createTextNode("© " + new Date().getFullYear() + " " + name));
+  if (INFO.contactEmail) {
+    var dot = document.createElement("span");
+    dot.className = "dot";
+    dot.textContent = "·";
+    foot.appendChild(dot);
+    var a = document.createElement("a");
+    a.href = "mailto:" + INFO.contactEmail;
+    a.textContent = INFO.contactEmail;
+    foot.appendChild(a);
+  }
+})();
+</script>
+</body>
+</html>

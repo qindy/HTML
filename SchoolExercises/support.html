@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>技术支持 · {{appName}}</title>
+<meta name="description" content="{{appName}}的技术支持：常见问题与联系方式。">
+<style>
+:root{
+  --ink:#2c3e50;
+  --muted:#55677a;
+  --faint:#7d8c99;
+  --bg:#fff9ef;
+  --card:#ffffff;
+  --line:#f0e4d2;
+  --accent:#ff8a3d;
+  --accent-soft:#ffeee0;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#ede8e2;
+    --muted:#b3aa9f;
+    --faint:#8d8579;
+    --bg:#17140f;
+    --card:#211d17;
+    --line:#332c24;
+    --accent:#ffa76b;
+    --accent-soft:#33251a;
+  }
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  padding:0 0 56px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px;}
+
+header.top{
+  position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+}
+header.top .wrap{display:flex;align-items:center;gap:10px;}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;}
+.mark{font-size:20px;line-height:1;flex:none;}
+h1{font-size:17px;font-weight:700;margin:0;letter-spacing:-0.01em;}
+
+html.inapp header.top{display:none;}
+
+main{padding-top:24px;}
+
+.lede{font-size:17px;line-height:1.6;margin:0 0 14px;}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 26px;}
+.chip{
+  font-size:12.5px;font-weight:600;color:var(--muted);
+  background:var(--accent-soft);border-radius:999px;padding:4px 11px;
+}
+
+section.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:19px 20px;margin:0 0 12px;
+}
+section.card h2{font-size:15.5px;font-weight:700;margin:0 0 9px;letter-spacing:-0.01em;}
+section.card p{margin:0 0 10px;}
+section.card p:last-child{margin-bottom:0;}
+section.card.hero{border-color:color-mix(in srgb, var(--accent) 40%, var(--line));}
+
+a.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:4px;
+  padding:12px 18px;
+  border-radius:14px;
+  background:var(--accent);
+  color:#fff;font-weight:700;font-size:15px;
+  text-decoration:none;
+  word-break:break-all;
+}
+a.btn:hover{text-decoration:none;filter:brightness(1.04);}
+a.btn .ico{font-size:16px;}
+
+details.qa{border-top:1px solid var(--line);}
+details.qa:first-of-type{border-top:0;}
+details.qa summary{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:13px 0;
+  cursor:pointer;
+  list-style:none;
+  font-size:15px;font-weight:600;line-height:1.5;
+}
+details.qa summary::-webkit-details-marker{display:none;}
+details.qa summary .q{flex:1;}
+details.qa summary .plus{
+  flex:none;width:20px;text-align:center;
+  color:var(--accent);font-weight:800;
+}
+details.qa summary .plus::before{content:"+";}
+details.qa[open] summary .plus::before{content:"−";}
+details.qa .a{
+  padding:0 0 14px 0;
+  font-size:14.5px;color:var(--muted);
+  line-height:1.7;
+}
+details.qa .a p{margin:0 0 8px;}
+details.qa .a p:last-child{margin-bottom:0;}
+details.qa .a ul{margin:6px 0 0;padding-left:20px;}
+details.qa .a li{margin-bottom:5px;}
+
+ul.bullets{list-style:none;margin:10px 0 0;padding:0;}
+ul.bullets li{display:flex;gap:9px;font-size:14.5px;margin-bottom:7px;color:var(--muted);}
+ul.bullets li:last-child{margin-bottom:0;}
+ul.bullets li::before{content:"•";flex:none;color:var(--accent);font-weight:800;}
+
+a{color:var(--accent);text-decoration:none;word-break:break-word;}
+a:hover{text-decoration:underline;}
+
+footer.end{
+  margin-top:28px;padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--faint);
+  display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+}
+footer.end .dot{opacity:.45;}
+
+@media print{
+  header.top{position:static;background:none;border:0;}
+  body{background:#fff;color:#000;}
+  section.card{break-inside:avoid;border:1px solid #ddd;background:#fff;}
+  details.qa .a{display:block;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">🛠️</span>
+      <h1>技术支持</h1>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="lede">
+    遇到问题先看下面的常见问题，大部分都能自己解决。没解决就发邮件——把版本号和现象写清楚，通常一次就能说清。
+  </p>
+
+  <div class="meta">
+    <span class="chip">更新日期 <span data-date="updatedDate"></span></span>
+    <span class="chip">适用于 {{appName}} {{appVersion}}</span>
+  </div>
+
+  <section class="card">
+    <h2>常见问题</h2>
+
+    <details class="qa" open>
+      <summary><span class="q">忘记家长密码了怎么办？</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>如果当初设过「找回口令」：在输密码的界面点「忘记密码？用口令重设」，输入那句口令，就能直接设一个新密码。口令不区分前后空格，但大小写要一致。</p>
+        <p>如果连口令也忘了：App 没有后台重置通道，密码和数据都只在这台设备上。只能卸载重装，代价是孩子的练习记录和错题本会一起没。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">建任务时提示「屏幕使用时间没授权」</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>锁定设备这件事需要系统授权，没授权时不会强行建任务——因为那样排出来的计划根本不会生效。</p>
+        <ul>
+          <li>在 App 里：设置 → 说明 → 屏幕使用时间，点「去授权」，按系统提示允许。</li>
+          <li>在系统里：设置 → 屏幕使用时间 → 确认本 App 已出现在允许列表。</li>
+          <li>如果之前点过「不允许」，需要去系统设置里重新打开，App 内不会再弹第二次系统框。</li>
+        </ul>
+        <p>模拟器和部分机型不支持这套能力，只能提示不可用。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">锁没生效，孩子还是能玩手机</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>先看设置 → 说明里「屏幕使用时间」那张卡的状态：显示「现在没锁」说明当前确实没有生效中的限制。</p>
+        <p>常见原因：授权被撤销、任务已结束（做完会自动解锁）、系统升级后权限被重置、设备越狱或修改过系统。这类失效属于系统能力边界，App 侧无法保证。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">换手机 / 重装后数据还在吗？</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>数据只存在本机，没有云端副本。换机时如果是「整机迁移」或用 iCloud 备份恢复，App 数据会跟着回来；单独重装 App 则不会。</p>
+        <p>换设备前想留成绩的话，可以在数据中心翻一下任务记录，手动截图留存。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">需要联网吗？会不会上传孩子的信息？</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>不需要联网，断网也能完整使用：题库随安装包一起下发，成绩和错题只写在本机，App 内没有任何网络请求。</p>
+        <p>详细说明见<a href="{{privacyFile}}">隐私政策</a>。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">题目或答案好像有错</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>直接发邮件，附上这四项最快：年级、科目、题目截图、你认为的正确答案。</p>
+        <p>题库量大，人工校对难免有漏。确认是错的会在下个版本改掉，改完会在题目记录里保留已作答数据，不会让孩子重做。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">周一没收到「看周报」的提醒</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>先确认 App 里「设置 → 开关 → 周一提醒看周报」是开着的——这个开关默认关闭，需要手动打开。</p>
+        <p>如果开关是开的还是收不到，去系统「设置 → 通知 → {{appName}}」检查通知权限是否被关掉；开着「专注模式」时通知也可能被静音。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">怎么添加第二个孩子？怎么删除档案？</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>进入数据中心，点孩子档案卡上的「添加/管理孩子」：新档案在弹框里添加，改名点行内铅笔，删除往左滑。删除前会二次确认，删掉后该孩子的记录和错题本一并清除。</p>
+        <p>至少会保留一个档案。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">每次建任务都要输密码，能去掉吗？</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>不能去掉，这是有意的：如果孩子能自己建任务，就等于能自己开锁，锁定功能会失效。</p>
+        <p>嫌麻烦可以打开「用面容 ID 代替密码」，之后验证交给系统刷脸，不用再敲数字。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">答题没有声音</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>设置 → 开关 → 答题音效，确认是打开的。同时检查手机是否处于静音模式、音量是否为零——音效走的是媒体音量。</p>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="q">答完题没有「完成」按钮，只有「再试一次」</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="a">
+        <p>正确率没到本份练习的达标线时，结果页给的是「再试一次」，这次成绩仍会记录一条，但不计入「通关」。再试会重新出一份同参数的卷子，题目不会重复。</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>反馈问题时请附上</h2>
+    <p>{{appName}} {{appVersion}} 适用于 {{systemRequirement}}。反馈时附上这几项，能省掉大部分来回确认：</p>
+    <ul class="bullets">
+      <li>App 版本号（设置 → 说明，最下方）</li>
+      <li>iPhone 或 iPad 型号，以及 iOS 版本</li>
+      <li>在哪一步出的问题、期望的效果是什么</li>
+      <li>截图或录屏（如果是界面问题）</li>
+    </ul>
+  </section>
+  
+  <section class="card hero">
+    <h2>直接联系开发者</h2>
+    <p>题目错误、功能建议、奇怪的 bug，都欢迎来信。</p>
+    <a class="btn" href="mailto:{{contactEmail}}">
+      <span class="ico" aria-hidden="true">✉️</span>
+      <span>{{contactEmail}}</span>
+    </a>
+    <p style="margin-top:12px;font-size:13.5px;color:var(--muted);">
+      一般 {{responseDays}} 个工作日内回复。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>关于数据与权限</h2>
+    <p>App 完全离线，不收集也不上传任何个人信息，所有练习数据只保存在这台设备上。屏幕使用时间、面容 ID、通知的具体用途，都写在隐私政策里。</p>
+    <p><a href="{{privacyFile}}">查看隐私政策</a></p>
+  </section>
+
+  <footer class="end" id="footer"></footer>
+</main>
+
+<script src="config.js"></script>
+<script src="legal.js"></script>
+</body>
+</html>
