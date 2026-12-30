@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>Read Along</title>
+<meta name="description" content="Privacy policy and support for the Read Along app.">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">📖</span>
+      <h1 id="docTitle">Read Along</h1>
+    </div>
+    <select id="langPicker" aria-label="Language">
+      <option value="en">English</option>
+    </select>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="lede" id="lede"></p>
+  <div class="hub-cards" id="cards"></div>
+  <p id="contact" style="font-size:14px;color:var(--muted);margin:14px 2px 0;"></p>
+  <footer class="end" id="footer"></footer>
+</main>
+
+<script src="legal-config.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CFG = window.LEGAL_CONFIG || {};
+  var LANGS = CFG.languages || ["en"];
+  var NATIVE = CFG.nativeNames || {};
+
+  var TEXT = {
+    en: {
+      lede: "{appName} is a reading app for children and families. It collects no personal data — no account, no ads, no tracking.",
+      privacyName: "Privacy Policy",
+      privacyDesc: "What the app stores on your device, how purchases work and our disclaimer.",
+      supportName: "Support",
+      supportDesc: "Answers to common questions, and an email address a real person reads.",
+      contact: "Contact: {email}",
+      langLabel: "Language"
+    },
+    "zh-Hans": {
+      lede: "{appName} 是一款面向儿童与家庭的阅读 App。不收集任何个人数据——没有账号、没有广告、没有追踪。",
+      privacyName: "隐私政策",
+      privacyDesc: "App 在设备上保存了什么、内购如何处理，以及免责声明。",
+      supportName: "技术支持",
+      supportDesc: "常见问题解答，以及由真人查看的联系邮箱。",
+      contact: "联系我们：{email}",
+      langLabel: "语言"
+    },
+    "zh-Hant": {
+      lede: "{appName} 是一款面向兒童與家庭的閱讀 App。不蒐集任何個人資料——沒有帳號、沒有廣告、沒有追蹤。",
+      privacyName: "隱私權政策",
+      privacyDesc: "App 在裝置上儲存了什麼、內購如何處理，以及免責聲明。",
+      supportName: "技術支援",
+      supportDesc: "常見問題解答，以及由真人檢視的聯絡信箱。",
+      contact: "聯絡我們：{email}",
+      langLabel: "語言"
+    }
+  };
+
+  var APP_LANG = (window.__appLang && TEXT[window.__appLang]) ? window.__appLang : "web";
+  var STORE_KEY = "readalong.legal.lang." + APP_LANG;
+
+  function isLang(code) { return !!code && Object.prototype.hasOwnProperty.call(TEXT, code); }
+
+  function pickInitial() {
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (isLang(q)) return q;
+    } catch (e) {}
+    try {
+      var hash = (location.hash || "").replace(/^#/, "");
+      if (hash.indexOf("lang=") === 0) {
+        var hl = decodeURIComponent(hash.slice(5));
+        if (isLang(hl)) return hl;
+      }
+    } catch (e) {}
+    try {
+      var saved = localStorage.getItem(STORE_KEY);
+      if (isLang(saved)) return saved;
+    } catch (e) {}
+    if (isLang(window.__appLang)) return window.__appLang;
+    var tags = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < tags.length; i++) {
+      var t = String(tags[i]);
+      if (isLang(t)) return t;
+      var short = t.split("-")[0];
+      if (isLang(short)) return short;
+      if (short === "zh") return /tw|hk|mo|hant/i.test(t) ? "zh-Hant" : "zh-Hans";
+    }
+    return "en";
+  }
+
+  var lang = "en";
+
+  function appName() { return CFG.appName[lang] || CFG.appName.en || "Read Along"; }
+
+  function fill(str) {
+    return String(str)
+      .replace(/\{appName\}/g, appName())
+      .replace(/\{email\}/g, CFG.email || "");
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function render() {
+    var t = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = appName();
+
+    document.getElementById("docTitle").textContent = appName();
+    document.getElementById("lede").textContent = fill(t.lede);
+
+    var cards = document.getElementById("cards");
+    cards.textContent = "";
+    [
+      { href: CFG.policyURL, ico: "🛡️", name: t.privacyName, desc: t.privacyDesc, id: "privacy" },
+      { href: CFG.supportURL, ico: "💬", name: t.supportName, desc: t.supportDesc, id: "support" }
+    ].forEach(function (c) {
+      var a = el("a", "hub-card");
+      a.href = c.href + "#lang=" + encodeURIComponent(lang);
+      a.id = "card-" + c.id;
+      a.appendChild(el("span", "ico", c.ico));
+      a.appendChild(el("span", "name", c.name));
+      a.appendChild(el("span", "desc", c.desc));
+      cards.appendChild(a);
+    });
+
+    var contact = document.getElementById("contact");
+    contact.textContent = "";
+    contact.appendChild(document.createTextNode(fill(t.contact).replace(CFG.email, "")));
+    if (CFG.email) {
+      var a = el("a", null, CFG.email);
+      a.href = "mailto:" + CFG.email;
+      contact.appendChild(a);
+    }
+
+    var foot = document.getElementById("footer");
+    foot.textContent = "";
+    foot.appendChild(el("span", null, "© " + new Date().getFullYear() + " " + appName()));
+    if (CFG.developer && (CFG.developer[lang] || CFG.developer.en)) {
+      foot.appendChild(el("span", "dot", "·"));
+      foot.appendChild(el("span", null, CFG.developer[lang] || CFG.developer.en));
+    }
+  }
+
+  function buildPicker() {
+    var sel = document.getElementById("langPicker");
+    sel.textContent = "";
+    sel.setAttribute("aria-label", (TEXT[lang] || {}).langLabel || "Language");
+    LANGS.forEach(function (code) {
+      if (!isLang(code)) return;
+      var o = document.createElement("option");
+      o.value = code;
+      o.textContent = NATIVE[code] || code;
+      sel.appendChild(o);
+    });
+    sel.value = lang;
+    sel.addEventListener("change", function () {
+      lang = sel.value;
+      try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
+      try { history.replaceState(null, "", "#lang=" + encodeURIComponent(lang)); } catch (e) { try { location.hash = "lang=" + encodeURIComponent(lang); } catch (e2) {} }
+      render();
+      sel.setAttribute("aria-label", (TEXT[lang] || {}).langLabel || "Language");
+    });
+  }
+
+  lang = pickInitial();
+  if (!isLang(lang)) lang = "en";
+  if (window.__inApp) document.documentElement.classList.add("inapp");
+  buildPicker();
+  render();
+})();
+</script>
+</body>
+</html>

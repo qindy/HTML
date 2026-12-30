@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Read Along app.">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">📖</span>
+      <h1 id="docTitle">Privacy Policy</h1>
+    </div>
+    <select id="langPicker" aria-label="Language">
+      <option value="en">English</option>
+    </select>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="lede" id="lede"></p>
+  <div class="meta" id="meta"></div>
+  <div id="body"></div>
+  <footer class="end" id="footer"></footer>
+</main>
+
+<script src="legal-config.js"></script>
+<script src="privacy-data.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CFG = window.LEGAL_CONFIG || {};
+  var TEXT = window.PRIVACY_TEXT || {};
+  var LANGS = CFG.languages || ["en"];
+  var NATIVE = CFG.nativeNames || {};
+
+  // 语言记忆按 App 语言分桶：App 里跟随系统语言，手动切过则记住手动选择；
+  // 浏览器里直接访问时同一份存储也生效。
+  var APP_LANG = (window.__appLang && hasLang(window.__appLang)) ? window.__appLang : "web";
+  var STORE_KEY = "readalong.legal.lang." + APP_LANG;
+
+  function hasLang(code) { return !!code && Object.prototype.hasOwnProperty.call(TEXT, code); }
+
+  function pickInitial() {
+    // 0. 显式 ?lang=xx（分享指定语言的链接）
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (hasLang(q)) return q;
+    } catch (e) {}
+    // 0b. 页面互链带的 #lang=xx（file:// 下比 query 更稳，切页不丢语言）
+    try {
+      var hash = (location.hash || "").replace(/^#/, "");
+      if (hash.indexOf("lang=") === 0) {
+        var hl = decodeURIComponent(hash.slice(5));
+        if (hasLang(hl)) return hl;
+      }
+    } catch (e) {}
+    // 1. 用户在这个页面里手动选过的语言
+    try {
+      var saved = localStorage.getItem(STORE_KEY);
+      if (hasLang(saved)) return saved;
+    } catch (e) {}
+    // 2. App 注入的界面语言（WKWebView 在文档加载前注入 window.__appLang）
+    if (hasLang(window.__appLang)) return window.__appLang;
+    // 3. 浏览器自己的语言偏好
+    var tags = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < tags.length; i++) {
+      var t = String(tags[i]);
+      if (hasLang(t)) return t;
+      var short = t.split("-")[0];
+      if (hasLang(short)) return short;
+      if (short === "zh") return /tw|hk|mo|hant/i.test(t) ? "zh-Hant" : "zh-Hans";
+    }
+    return "en";
+  }
+
+  var lang = "en";
+
+  function appName() {
+    return CFG.appName[lang] || CFG.appName.en || "Read Along";
+  }
+
+  function developer() {
+    return CFG.developer[lang] || CFG.developer.en || "";
+  }
+
+  function fill(str) {
+    return String(str)
+      .replace(/\{appName\}/g, appName())
+      .replace(/\{developer\}/g, developer())
+      .replace(/\{email\}/g, CFG.email || "")
+      .replace(/\{minAge\}/g, CFG.minAge != null ? CFG.minAge : "")
+      .replace(/\{freePageCount\}/g, CFG.freePageCount != null ? CFG.freePageCount : "")
+      .replace(/\{bookCount\}/g, CFG.bookCount != null ? CFG.bookCount : "")
+      .replace(/\{minIOS\}/g, CFG.minIOS || "");
+  }
+
+  function dateText(iso) {
+    var d = new Date(iso + "T00:00:00");
+    if (isNaN(d.getTime())) return iso;
+    try {
+      return d.toLocaleDateString(lang, { year: "numeric", month: "long", day: "numeric" });
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  // 把 URL 和邮箱变成可点链接；其余一律 textContent，避免拼接 HTML。
+  var LINK_RE = /(https?:\/\/[^\s<>"）】]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
+  function appendRich(parent, text) {
+    var str = String(text);
+    var last = 0;
+    var m;
+    LINK_RE.lastIndex = 0;
+    while ((m = LINK_RE.exec(str)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(str.slice(last, m.index)));
+      var raw = m[0];
+      var trailing = "";
+      var trimmed = raw.replace(/[.,;:!?]+$/, function (x) { trailing = x; return ""; });
+      var href = trimmed.indexOf("@") > -1 && trimmed.indexOf("http") !== 0
+        ? "mailto:" + trimmed
+        : trimmed;
+      var a = el("a", null, trimmed);
+      a.href = href;
+      parent.appendChild(a);
+      if (trailing) parent.appendChild(document.createTextNode(trailing));
+      last = m.index + raw.length;
+    }
+    if (last < str.length) parent.appendChild(document.createTextNode(str.slice(last)));
+  }
+
+  function render() {
+    var t = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = t.title + " · " + appName();
+
+    document.getElementById("docTitle").textContent = t.title;
+    document.getElementById("lede").textContent = fill(t.lede);
+
+    var meta = document.getElementById("meta");
+    meta.textContent = "";
+    meta.appendChild(el("span", "chip", t.effective + " " + dateText(CFG.effectiveDate)));
+    meta.appendChild(el("span", "chip", t.updated + " " + dateText(CFG.updatedDate)));
+    if (CFG.version) meta.appendChild(el("span", "chip", t.version + " " + CFG.version));
+
+    var body = document.getElementById("body");
+    body.textContent = "";
+
+    t.sections.forEach(function (s) {
+      var card = el("section", "card" + (s.hero ? " hero" : "") + (s.disclaimer ? " disclaimer" : ""));
+      card.appendChild(el("h2", null, fill(s.h)));
+      s.p.forEach(function (para) {
+        var p = el("p");
+        appendRich(p, fill(para));
+        card.appendChild(p);
+      });
+
+      if (s.checklist) {
+        var list = el("ul", "never");
+        (CFG.neverDo || []).forEach(function (id) {
+          if (!t.practices || !t.practices[id]) return;
+          var li = el("li");
+          li.appendChild(el("span", "mark", "✕"));
+          li.appendChild(el("span", null, t.practices[id]));
+          list.appendChild(li);
+        });
+        card.appendChild(list);
+      }
+      body.appendChild(card);
+    });
+
+    var foot = document.getElementById("footer");
+    foot.textContent = "";
+    foot.appendChild(el("span", null, "© " + new Date().getFullYear() + " " + appName()));
+    if (developer()) {
+      foot.appendChild(el("span", "dot", "·"));
+      foot.appendChild(el("span", null, developer()));
+    }
+    if (CFG.email) {
+      foot.appendChild(el("span", "dot", "·"));
+      var a = el("a", null, CFG.email);
+      a.href = "mailto:" + CFG.email;
+      foot.appendChild(a);
+    }
+    if (CFG.supportURL) {
+      foot.appendChild(el("span", "dot", "·"));
+      var s = el("a", null, t.supportLink || "Support");
+      s.href = CFG.supportURL + "#lang=" + encodeURIComponent(lang);
+      foot.appendChild(s);
+    }
+    if (CFG.webURL) {
+      foot.appendChild(el("span", "dot", "·"));
+      var w = el("a", null, t.webVersion || "Web version");
+      w.href = CFG.webURL.replace(/\/?$/, "/") + CFG.policyURL + "?lang=" + encodeURIComponent(lang);
+      w.target = "_blank";
+      w.rel = "noopener";
+      foot.appendChild(w);
+    }
+  }
+
+  function buildPicker() {
+    var sel = document.getElementById("langPicker");
+    sel.textContent = "";
+    sel.setAttribute("aria-label", (TEXT[lang] || {}).langLabel || "Language");
+    LANGS.forEach(function (code) {
+      if (!hasLang(code)) return;
+      var o = document.createElement("option");
+      o.value = code;
+      o.textContent = NATIVE[code] || code;
+      sel.appendChild(o);
+    });
+    sel.value = lang;
+    sel.addEventListener("change", function () {
+      lang = sel.value;
+      try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
+      // 把当前语言写进地址（不新增历史记录），刷新或分享链接时保持语言
+      try { history.replaceState(null, "", "#lang=" + encodeURIComponent(lang)); } catch (e) { try { location.hash = "lang=" + encodeURIComponent(lang); } catch (e2) {} }
+      render();
+      sel.setAttribute("aria-label", (TEXT[lang] || {}).langLabel || "Language");
+    });
+  }
+
+  lang = pickInitial();
+  if (!hasLang(lang)) lang = "en";
+  // App 在页面加载前注入 window.__inApp；浏览器里不存在。
+  if (window.__inApp) document.documentElement.classList.add("inapp");
+  buildPicker();
+  render();
+})();
+</script>
+</body>
+</html>
